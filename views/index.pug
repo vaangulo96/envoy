@@ -1,0 +1,25 @@
+
+
+html
+head
+title gallery landing page
+link(rel='stylesheet', href='/styles.css')
+
+body
+	h1 check out this art
+	.scroll-container
+		h2  log in to view your gallery
+		a(href="/auth/google")
+			button sign in with google
+		.scroller
+			if pickerUri
+				a(href=pickerUri)
+					button Run Picker
+			else if userCred.token 
+				form(action='/create-picker-session', method='post')
+					button(type='submit') Load Google Picker
+			else
+				p not logged in	
+	form(action='/myCv/imgCRUD/message',method='post') contact/commission form
+		input(type='text', name='message', id='comMessage',placeholder='submit a job request...')
+		button(type='submit') send
